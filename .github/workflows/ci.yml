@@ -46,3 +46,17 @@ jobs:
             dist/v*/*.streamDeckPlugin
             dist/v*/SHA256SUMS.txt
           if-no-files-found: error
+  required:
+    name: Required checks
+    needs: [security, test]
+    if: always() && github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require security and both platform jobs
+        env:
+          SECURITY_RESULT: ${{ needs.security.result }}
+          TEST_RESULT: ${{ needs.test.result }}
+        run: |
+          test "$SECURITY_RESULT" = success
+          test "$TEST_RESULT" = success
