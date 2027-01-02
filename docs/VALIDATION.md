@@ -6,14 +6,15 @@ Automated tests use fake devices and responses. They do not prove that a build w
 
 Checked with Node.js 24.22.1 on an Apple Silicon Mac: 337 automated tests, no known dependency advisories, and official validation and packaging of both installers.
 
-This version has not been installed or tested with a real light. Its control code is the same as 0.6.0-beta.3.
+The Mac installer was also tested with a real light, as listed below. Dials, touch, Screen Mirror, automatic launch and Windows hardware were not tested in this version. Its control code is the same as 0.6.0-beta.3.
 
 ## Hardware results
 
-Mac setup: Apple Silicon, macOS 27.0.1, Stream Deck 7.6.0, Stream Deck +, Nanoleaf Desktop 3.0.1–3.0.2, NL82K2.
+Mac setup through 0.6.0-beta.3: Apple Silicon, macOS 27.0.1, Stream Deck 7.6.0, Stream Deck +, Nanoleaf Desktop 3.0.1–3.0.2, NL82K2. For 0.6.0-beta.4: macOS 27.3.1, Stream Deck 8.0.1, Nanoleaf Desktop 3.0.3.
 
 | Version | Date | Passed |
 | --- | --- | --- |
+| 0.6.0-beta.4, Mac | 2027-01-02 | Update with settings kept; power, scene and brightness keys |
 | 0.6.0-beta.3, Mac | 2026-10-26 | Update with settings kept; power, scene and brightness keys; opening a closed Nanoleaf Desktop from a scene key |
 | 0.6.0-beta.3, Mac | 2026-10-28 | Opening the app again after quitting it; five quick presses of a scene key; leaving the folder before a scene is sent |
 | 0.6.0-beta.2, Windows | 2026-10-23 | Key section of the checklist. The exact setup and the result of each key were not recorded |
