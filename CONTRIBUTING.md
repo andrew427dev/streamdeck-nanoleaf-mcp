@@ -28,7 +28,7 @@ End users choose the package for their OS; they do not need a separate Node.js i
 
 Packaging refuses to overwrite an existing version directory. Normally, increment the release version. For an intentional **unpublished local** repack, preserve the previous directory under `dist/archive/` first, then rerun packaging. Never silently replace assets in an already published release. Old installers directly under `dist/` are legacy artifacts, not the latest build; preserve them under `dist/archive/` if needed and do not distribute them as current. CI uploads only versioned outputs and their checksums.
 
-`scripts/artifacts.mjs` maintains an explicit public-file allowlist. Runtime logs, profiles, private preview artwork, caches, source maps and unexpected files are not copied. Every pack rebuilds original public icons, checks common personal paths/secrets in text files, and compares the archive to the staged payload. These checks are defense in depth, not a guarantee of anonymization: still review source, documentation and assets for real identifiers, scene data, private branding, credentials and redistribution rights before publishing.
+`scripts/artifacts.mjs` maintains an explicit public-file allowlist. Runtime logs, profiles, private preview artwork, caches, source maps and unexpected files are not copied. Every pack rebuilds the public icons, checks common personal paths/secrets in text files, and compares the archive to the staged payload. These checks are defense in depth, not a guarantee of anonymization: still review source, documentation and assets for real identifiers, scene data, private branding, credentials and redistribution rights before publishing.
 
 Keep tests independent of a real Nanoleaf installation. Use mocked transport responses and synthetic device IDs, scene names, and paths. Do not add tests that automatically change a real light or start an installed application.
 
@@ -47,7 +47,7 @@ Compatibility reports should include OS/architecture, Stream Deck, Nanoleaf Desk
 ## Keep contributions safe to publish
 
 - Exclude personal profiles, device-state exports, logs, credentials, local home paths, and real device identifiers.
-- Use original assets or assets whose licenses permit redistribution, and retain required attribution. Do not copy proprietary Nanoleaf application assets or scene definitions.
+- Use original assets or assets whose licenses permit redistribution, and retain required attribution. Do not copy proprietary Nanoleaf application assets or scene definitions. The Nanoleaf logo in `assets/` is a trademark outside the MIT License; do not modify it.
 - Preserve local-only endpoint handling, request timeouts, response validation, and the policy against automatic retries of change requests.
 - Add focused tests for behavior changes, and update user-facing documentation when behavior changes.
 - Keep dependency licenses and required notices intact. Contributions to original project code are made under the repository's MIT License.
