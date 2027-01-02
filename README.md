@@ -23,12 +23,12 @@ No API key, device IP address or Wi-Fi pairing is needed, but Nanoleaf Desktop m
 | Power | On, off or toggle, with the current state shown on the key |
 | Scene | Plays a scene saved in Nanoleaf Desktop |
 | Brightness Up / Down | Changes brightness by a step of 1–100 points (default 5) |
-| Brightness Dial | Turn to adjust, press to toggle power, tap to switch between bar, ring and number |
+| Brightness Dial | Turn to adjust by 1–100 points per tick (default 2), press to toggle power, tap to switch between bar, ring and number |
 | Scene Browser | Press or tap to open the scene list, turn to select, press or tap to play |
 | Screen Mirror (Mac only) | Starts, stops or toggles mirroring for all lights selected in Nanoleaf Desktop |
 
 - The dial actions need a Stream Deck +.
-- Each key or dial can open Nanoleaf Desktop when it is closed. This is off by default and set separately for each one.
+- Each key or dial can open Nanoleaf Desktop when it is closed. This is off by default and set separately for each one. Stopping Screen Mirror never opens it.
 - Artwork resizes to fit the Stream Deck title, and the dial's brightness text has three sizes.
 - A command that may already have reached the light is never resent automatically.
 

@@ -29,5 +29,5 @@ Mac setup: Apple Silicon, macOS 27.0.1, Stream Deck 7.6.0, Stream Deck +, Nanole
 ## Not verified
 
 - Windows: automatic launch, dials, touch, brightness at 0% and 100%, settings after an update, and recovery. See [Windows support](WINDOWS.md).
-- Mac: dials and touch in 0.6.0 builds, brightness at 0% and 100%, and pressing a key within 15 seconds of the app's first launch after quitting it.
+- Mac, 0.6.0 builds: dials and touch, Screen Mirror, recovery after sleep, restart and USB reconnection, brightness at 0% and 100%, and pressing a key within 15 seconds of the app's first launch after quitting it.
 - macOS 13, Stream Deck 7.1, Intel Macs, Windows 10, Windows on ARM, and other Stream Deck models.
