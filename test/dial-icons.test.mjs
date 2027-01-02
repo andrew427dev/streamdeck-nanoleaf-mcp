@@ -1,11 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import sharp from 'sharp';
-import { renderDialIcon, renderCategoryIcon } from '../scripts/dial-icons.mjs';
+import { renderDialIcon, renderCategoryIcon, renderPluginIcon } from '../scripts/dial-icons.mjs';
 
 const root = new URL('../', import.meta.url);
 const packaged = new URL('io.github.andrew427dev.nanoleaf-mcp.sdPlugin/', root);
+const logo = (await readFile(new URL('assets/nanoleaf-core-logo.svg', root), 'utf8')).replaceAll('\r\n', '\n');
 const kinds = ['brightness', 'scenes'];
 const foregrounds = { brightness: [131, 232, 206], scenes: [203, 184, 252] };
 
@@ -102,42 +104,52 @@ test('sidebar icons are white on transparency while selector icons retain their 
   }
 });
 
-test('category icon is self-contained original light-column geometry on a transparent square', async () => {
-  assert.equal(renderCategoryIcon.length, 0, 'the category icon requires no external artwork argument');
-  const category = renderCategoryIcon();
-  assert.equal(category, renderCategoryIcon(), 'category geometry is deterministic');
-  assert.match(category, /^<svg[^>]+width="72" height="72" viewBox="0 0 72 72"/);
-  assert.equal([...category.matchAll(/<svg\b/g)].length, 1, 'the icon does not embed another SVG');
-  const columns = [...category.matchAll(/<rect\b[^>]*\brx="([\d.]+)"[^>]*\/?>/g)];
-  assert.equal(columns.length, 3, 'three original rounded light columns form the category mark');
-  assert.ok(columns.every(match => Number(match[1]) > 0));
-  assert.doesNotMatch(category, /<path\b|<image\b|<script\b|<foreignObject\b|href=|url\(|data:|preserveAspectRatio="none"/);
-  const rendererSource = await readFile(new URL('scripts/dial-icons.mjs', root), 'utf8');
-  assert.doesNotMatch(rendererSource, /nanoleaf-core-logo|nanoleaf_core_logo|readFile|fetch\(|node:fs/,
-    'icon rendering does not read a vendor asset or external resource');
-  for (const size of [28, 56, 72]) {
-    const image = await raster(category, size);
-    const pixels = visiblePixels(image);
+test('the bundled logo is the unmodified official source', () => {
+  assert.equal(createHash('sha1').update(logo).digest('hex'), 'bd5d1def9856b17ea975f20443c08e3099a7ca18');
+});
+
+test('category and plugin icons show the official logo with its original shape and proportions', async () => {
+  // Compare coverage with the source SVG rendered alone at the same size.
+  const isLogo = {
+    category: ({ rgba }) => rgba[3] > 127,
+    plugin: ({ rgba }) => rgba[1] > 86,
+  };
+  for (const [name, svg, frame, logoSize, colour] of [
+    ['category', renderCategoryIcon(logo), 432, 348, [255, 255, 255]],
+    ['plugin', renderPluginIcon(logo), 432, 288, [72, 160, 106]],
+  ]) {
+    const pixels = visiblePixels(await raster(svg, frame)).filter(isLogo[name]);
+    const source = visiblePixels(await raster(logo, logoSize), 127);
+    const offset = (frame - logoSize) / 2;
+    const expected = new Set(source.map(({ x, y }) => `${x + offset},${y + offset}`));
+    const actual = new Set(pixels.map(({ x, y }) => `${x},${y}`));
+    const different = [...expected].filter(point => !actual.has(point)).length
+      + [...actual].filter(point => !expected.has(point)).length;
+    assert.ok(different <= expected.size * .005, `${name}: ${different} of ${expected.size} logo pixels differ`);
+    assert.ok(pixels.some(({ rgba }) => colour.every((channel, index) => channel === rgba[index])), `${name} colour`);
     const box = bounds(pixels);
-    assert.equal(image.info.width, size);
-    assert.equal(image.info.height, size);
-    assert.ok(Math.abs((box.left + box.right + 1) / 2 - size / 2) <= 1.5,
-      `the category icon is horizontally centered at ${size}px`);
-    assert.ok(Math.abs((box.top + box.bottom + 1) / 2 - size / 2) <= 1.5,
-      `the category icon is optically centered vertically at ${size}px`);
-    assert.ok(box.width >= size * .67 && box.width <= size * .77, 'the light columns have readable width');
-    assert.ok(box.height >= size * .55 && box.height <= size * .7, 'the light columns have bounded height');
-    assert.ok(Math.min(box.left, box.top, size - 1 - box.right, size - 1 - box.bottom) >= Math.floor(size * 9 / 72),
-      `the category icon has transparent safety margins at ${size}px`);
-    assert.ok(pixels.every(({ rgba }) => rgba.slice(0, 3).every(channel => channel === 255)));
-    assert.ok(pixels.length < size * size / 2, 'white columns do not fill the transparent background');
-    assert.equal(image.data[3], 0, 'the category background is transparent');
+    const original = bounds(source);
+    assert.ok(Math.abs(box.width - original.width) <= 1 && Math.abs(box.height - original.height) <= 1,
+      `${name} keeps the original aspect ratio`);
   }
 });
 
-test('built category and dial assets include exact 1x/2x dimensions and current artwork', async () => {
+test('the category logo is white on transparency and the plugin logo sits on the dark background', async () => {
+  for (const size of [28, 56]) {
+    const category = await raster(renderCategoryIcon(logo), size);
+    assert.ok(visiblePixels(category).every(({ rgba }) => rgba.slice(0, 3).every(channel => channel === 255)));
+    assert.equal(category.data[3], 0, 'the category background is transparent');
+  }
+  const plugin = await raster(renderPluginIcon(logo), 256);
+  const leftMiddle = (128 * 256 + 4) * 4;
+  assert.deepEqual([...plugin.data.subarray(leftMiddle, leftMiddle + 4)], [8, 12, 14, 255]);
+  assert.throws(() => renderCategoryIcon('<svg viewBox="0 0 10 10"></svg>'), TypeError);
+});
+
+test('built plugin, category and dial assets include exact 1x/2x dimensions and current artwork', async () => {
   const definitions = [
-    ['category', 28, renderCategoryIcon()],
+    ['plugin', 256, renderPluginIcon(logo)],
+    ['category', 28, renderCategoryIcon(logo)],
     ['brightness-dial-action', 20, renderDialIcon('brightness', { sidebar: true })],
     ['scene-dial-action', 20, renderDialIcon('scenes', { sidebar: true })],
     ['brightness-dial-key', 72, renderDialIcon('brightness')],
@@ -159,14 +171,11 @@ test('built category and dial assets include exact 1x/2x dimensions and current 
   }
 });
 
-test('public package identifies original artwork, excludes vendor logo assets, and retains runtime licenses', async () => {
+test('public package excludes the logo from the MIT License and retains runtime licenses', async () => {
   const notices = await readFile(new URL('THIRD-PARTY-NOTICES.txt', packaged), 'utf8');
-  assert.ok(notices.includes('All control and category icons are original geometric artwork. No Nanoleaf logo artwork is bundled.'));
-  assert.doesNotMatch(notices, /nanoleaf-core-logo|nanoleaf_core_logo|Source asset:|No express redistribution license/,
-    'a public package must not retain the former vendor-artwork notice');
-  const entries = await readdir(packaged, { recursive: true });
-  assert.ok(entries.every(name => !/nanoleaf[-_]core[-_]logo|BRAND-NOTICE/i.test(name)),
-    'the public package excludes the original vendor mark and its preview-only notice');
+  assert.match(notices, /The Nanoleaf logo is a trademark of Nanoleaf and is not covered by this project's MIT License\./);
+  assert.match(notices, /unofficial plugin, not affiliated with or endorsed by Nanoleaf/);
+  assert.match(notices, /Logo source: https:\/\/nanoleaf\.me\//);
   for (const dependency of ['@elgato/streamdeck', '@elgato/utils', '@elgato/schemas', 'ws', 'zod']) {
     const folder = new URL(`node_modules/${dependency}/`, root);
     const pkg = JSON.parse(await readFile(new URL('package.json', folder), 'utf8'));
