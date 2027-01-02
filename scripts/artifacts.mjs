@@ -9,9 +9,8 @@ export const PLUGIN_FOLDER = `${PLUGIN_ID}.sdPlugin`;
 export const INSTALLER_NAME = `${PLUGIN_ID}.streamDeckPlugin`;
 
 const imageNames = [
-  'plugin', 'category', 'power-action', 'scene-action', 'power-key', 'scene-key',
-  'power-on-key', 'power-off-key', 'power-unknown-key', 'brightness-up-action',
-  'brightness-down-action', 'brightness-dial-action', 'scene-dial-action',
+  'plugin', 'category', 'power-action', 'scene-action', 'power-unknown-key', 'scene-key',
+  'brightness-up-action', 'brightness-down-action', 'brightness-dial-action', 'scene-dial-action',
   'brightness-up-key', 'brightness-down-key', 'brightness-dial-key', 'scene-dial-key',
   'screen-mirror-action', 'screen-mirror-key',
 ];

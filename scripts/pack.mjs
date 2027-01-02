@@ -30,7 +30,7 @@ const runNode = args => new Promise((resolve, reject) => {
   child.stderr.pipe(process.stderr);
 });
 
-// Always rebuild the runtime and original public icons; never package an
+// Always rebuild the runtime and public icons; never package an
 // installed plugin directory or reuse an old generated runtime.
 await runNode([path.join(root, 'scripts/build.mjs')]);
 const temporary = await mkdtemp(path.join(os.tmpdir(), 'nanoleaf-public-pack-'));
