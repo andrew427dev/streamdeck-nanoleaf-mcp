@@ -10,7 +10,7 @@ Stream Deck에서 나노리프 PC 스크린 미러 라이트스트립을 바로 
 
 ## 지원 조명
 
-**USB로 연결하는 Nanoleaf PC Screen Mirror Lightstrip(NL82K2)**만 지원합니다. Wi-Fi/LAN 제품과 다른 USB 모델은 지원하지 않습니다.
+**USB로 연결하는 Nanoleaf PC Screen Mirror Lightstrip**(NL82K2)만 지원합니다. Wi-Fi/LAN 제품과 다른 USB 모델은 지원하지 않습니다.
 
 Stream Deck → Nanoleaf Desktop(로컬 MCP 서버 `127.0.0.1:15765`) → USB → 조명
 
