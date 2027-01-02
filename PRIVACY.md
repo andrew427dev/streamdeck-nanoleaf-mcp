@@ -24,7 +24,7 @@ Device IDs and custom scene names can be identifying or personal. Exported Strea
 
 ## Screen mirroring
 
-This preview disables Screen Mirror on Windows, including requests from imported profiles. The following behavior describes the retained Mac action only; its stop-time power restoration limitations are not fixed by this preview.
+Screen Mirror is disabled on Windows, including requests from imported profiles. The rest of this section describes the Mac action only. Stopping it can change the light's power state or make it flash.
 
 The Screen Mirror action sends only start, stop and status requests to Desktop's local MCP server. It uses Desktop's configured targets, display, layout and current mode. The plugin does not capture or collect screen images, previews, window titles or screen content; screen-recording permission and capture belong to Nanoleaf Desktop. The per-key start/stop/toggle choice and app-launch preference are stored in Stream Deck. Capture-engine status is kept in memory and shared across visible mirror keys; status reads never open Desktop. A running engine does not certify output from every selected light.
 

@@ -23,12 +23,12 @@ API 키, 조명의 IP 주소, Wi-Fi 연결은 필요 없지만 Nanoleaf Desktop�
 | Power | 켜기, 끄기, 전환. 현재 상태를 버튼에 표시 |
 | Scene | Nanoleaf Desktop에 저장된 씬 실행 |
 | Brightness Up / Down | 밝기를 1~100%p 단위로 조절(기본 5%p) |
-| Brightness Dial | 돌리면 밝기 조절, 누르면 전원 전환, 터치하면 막대·원형·숫자 표시 전환 |
+| Brightness Dial | 돌리면 한 칸에 1~100%p씩 밝기 조절(기본 2%p), 누르면 전원 전환, 터치하면 막대·원형·숫자 표시 전환 |
 | Scene Browser | 누르거나 터치해 목록을 열고, 돌려서 고른 뒤, 누르거나 터치해 실행 |
 | Screen Mirror(Mac 전용) | Nanoleaf Desktop에서 선택한 모든 조명의 화면 미러링 시작, 정지, 전환 |
 
 - 다이얼 동작에는 Stream Deck +가 필요합니다.
-- 버튼과 다이얼마다 Nanoleaf Desktop이 꺼져 있을 때 자동으로 열지 정할 수 있습니다. 기본값은 꺼짐입니다.
+- 버튼과 다이얼마다 Nanoleaf Desktop이 꺼져 있을 때 자동으로 열지 정할 수 있습니다. 기본값은 꺼짐입니다. 화면 미러링 정지는 앱을 자동으로 열지 않습니다.
 - Stream Deck 제목에 맞춰 그림 크기가 바뀌고, 다이얼의 밝기 숫자는 세 가지 크기 중에서 고를 수 있습니다.
 - 이미 조명에 전달됐을 수 있는 명령은 자동으로 다시 보내지 않습니다.
 
