@@ -11,7 +11,22 @@ export function renderDialIcon(kind, { sidebar = false } = {}) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72" data-dial-icon="${kind}">${sidebar ? '' : '<rect width="72" height="72" rx="14" fill="#080c0e"/>'}<g color="${colour}" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">${symbols[kind]}</g></svg>`;
 }
 
-export function renderCategoryIcon() {
-  // Original light-column symbol; deliberately not the Nanoleaf brand mark.
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72" data-category-icon="light-columns"><g fill="none" stroke="#ffffff" stroke-width="4"><rect x="12" y="31" width="12" height="24" rx="6"/><rect x="30" y="15" width="12" height="40" rx="6"/><rect x="48" y="24" width="12" height="31" rx="6"/></g></svg>';
+// Nanoleaf's official mark (assets/nanoleaf-core-logo.svg) is scaled uniformly
+// and never redrawn; only the category icon changes its fill, to white.
+const LOGO_GREEN = '#48A06A';
+
+function placeLogo(logo, size, colour = LOGO_GREEN) {
+  const root = /^\s*<svg\b[^>]*\bviewBox="0 0 48 48"[^>]*>/.exec(logo);
+  if (!root || logo.split(LOGO_GREEN).length !== 2) throw new TypeError('Unexpected logo source');
+  const artwork = logo.slice(root[0].length, logo.lastIndexOf('</svg>')).replace(LOGO_GREEN, colour);
+  const inset = (72 - size) / 2;
+  return `<svg x="${inset}" y="${inset}" width="${size}" height="${size}" viewBox="0 0 48 48" fill="none">${artwork}</svg>`;
+}
+
+export function renderCategoryIcon(logo) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72">${placeLogo(logo, 58, '#ffffff')}</svg>`;
+}
+
+export function renderPluginIcon(logo) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72"><rect width="72" height="72" rx="14" fill="#080c0e"/>${placeLogo(logo, 48)}</svg>`;
 }
