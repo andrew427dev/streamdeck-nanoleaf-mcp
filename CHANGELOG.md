@@ -1,13 +1,13 @@
 # Changelog
 
-## 0.6.0-beta.4 — unreleased
+## 0.6.0-beta.4 — 2027-01-02, Mac beta / Windows experimental beta
 
 - Use the official Nanoleaf logo for the plugin and category icons. The logo is a Nanoleaf trademark and is not covered by the MIT License.
 - Update the bundled `ws` from 8.22.0 to 8.23.4 to fix published denial-of-service advisories.
 - Remove three unused power icons from the installers.
 - Shorten the documentation and remove internal planning records.
 - Require Node.js 24 for development and pin GitHub Actions to commits.
-- Lighting control, action identifiers and saved settings are unchanged. This version has not been tested with a real light.
+- Lighting control, action identifiers and saved settings are unchanged. On a Mac, updating kept the existing settings, and the power, scene and brightness keys worked with a real light. Dials, touch, Screen Mirror, automatic launch and Windows hardware were not tested in this version.
 
 ## 0.6.0-beta.3 — 2026-10-28, Mac beta / Windows experimental beta
 
